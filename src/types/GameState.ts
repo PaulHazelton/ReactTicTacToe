@@ -22,6 +22,7 @@ export function createGameState(): GameState {
 }
 
 export function cellIsPlayable(gameState: GameState, selectedBoard: number, selectedCell: number): boolean {
+
 	// Can only play in empty cells.
 	if (gameState.SmallBoards[selectedBoard][selectedCell] != " ") {
 		return false;
@@ -35,7 +36,8 @@ export function cellIsPlayable(gameState: GameState, selectedBoard: number, sele
 		return false;
 	}
 
-	return true;
+	// Can only play in a board with no winner (board must be playable)
+	return BoardState.isBoardPlayable(gameState.SmallBoards[selectedBoard])
 }
 
 export function calcGameStatus(smallBoards: BoardState.BoardState[], bigBoard: BoardState.BoardState): GameStatus {

@@ -39,8 +39,16 @@ export default function Game(props: { mode: GameMode }) {
 	}, [isAiTurn]);
 
 	function attempTurn(selectedBoard: Index, selectedCell: Index) {
+
+		console.log("Is cell playable?", selectedBoard, selectedCell);
+
 		if (!GameState.cellIsPlayable(gameState, selectedBoard, selectedCell))
+		{
+			console.log("cell NOT playable no")
 			return;
+		}
+
+		console.log("cell playable yes");
 
 		// Update State
 		const newState = GameState.setCell(gameState, selectedBoard, selectedCell);
